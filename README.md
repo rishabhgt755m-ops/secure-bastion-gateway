@@ -20,6 +20,8 @@ See [architecture](docs/architecture.md) for trust boundaries and [design decisi
 
 The bastion's WireGuard ingress was restricted to the administrator's public IPv4 `/32`. The private target had no public IPv4 address and accepted SSH only from the bastion security group. Key-based SSH authentication was used for the jump.
 
+[View the expanded access path diagram](docs/diagrams/access-path.svg).
+
 
 ## What I built
 
