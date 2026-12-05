@@ -16,9 +16,9 @@ See [architecture](docs/architecture.md) for trust boundaries and [design decisi
 
 ### Administrative access path
 
-![WireGuard-to-private-target SSH path](docs/diagrams/access-path.svg)
+**Administrator (WireGuard + SSH)** → **Bastion VPN endpoint (UDP/51820)** → **SSH jump through bastion (TCP/22)** → **Private EC2 target**
 
-The private target's only recorded inbound security-group permission was TCP/22 from the bastion security group. The externally permitted WireGuard source was narrowed to the current administrator IPv4 `/32`.
+The bastion's WireGuard ingress was restricted to the administrator's public IPv4 `/32`. The private target had no public IPv4 address and accepted SSH only from the bastion security group. Key-based SSH authentication was used for the jump.
 
 
 ## What I built
