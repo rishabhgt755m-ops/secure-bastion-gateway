@@ -1,0 +1,10 @@
+digraph G {
+ graph [rankdir=LR,bgcolor="white",pad="0.4",nodesep="0.5",ranksep="0.6",fontname="Arial",label="CONTROLLED NAT OUTAGE  |  VERIFIED HTTPS PROBES",labelloc="t",fontsize=20,fontcolor="#172b4d"];
+ node[shape=box,style="rounded,filled",color="#cbd5e1",fontname="Arial",fontsize=13,margin="0.28,0.18"];
+ edge[fontname="Arial",fontsize=11,color="#64748b",penwidth=1.7];
+ before[label="BEFORE\nNAT running\n3 of 3 HTTP 200\nPrivate SSH OK",fillcolor="#dcfce7"];
+ stopped[label="DURING\nNAT stopped\n0 of 3 successful\nTimeout ~4 s\nPrivate SSH OK",fillcolor="#fee2e2"];
+ after[label="AFTER\nNAT restarted\n3 of 3 HTTP 200\nPrivate SSH OK",fillcolor="#dcfce7"];
+ before -> stopped[label="stop NAT"];
+ stopped -> after[label="start NAT + health checks"];
+}
